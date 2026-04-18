@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteDash - Food Ordering</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🍔 BiteDash</h1>
+                <p class="tagline">Quick Food. Quick Delivery. Quick Love.</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="layout">
+                <!-- Menu Section -->
+                <section class="menu-section">
+                    <div class="filters">
+                        <h2>Filter by Category</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-category="all">All</button>
+                            <button class="filter-btn" data-category="burgers">Burgers</button>
+                            <button class="filter-btn" data-category="pizza">Pizza</button>
+                            <button class="filter-btn" data-category="sushi">Sushi</button>
+                            <button class="filter-btn" data-category="desserts">Desserts</button>
+                            <button class="filter-btn" data-category="drinks">Drinks</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Menu items will be inserted here by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Cart Section -->
+                <aside class="cart-section">
+                    <div class="cart-header">
+                        <h2>🛒 Your Cart</h2>
+                        <button class="clear-cart-btn" id="clearCartBtn" style="display: none;">Clear</button>
+                    </div>
+                    
+                    <div class="cart-items" id="cartItems">
+                        <p class="empty-cart-message">Your cart is empty</p>
+                    </div>
+
+                    <div class="cart-summary" id="cartSummary" style="display: none;">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (10%):</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Modal for Checkout -->
+        <div class="modal" id="checkoutModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Checkout</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="payment-method">
+                        <label>Payment Method</label>
+                        <div>
+                            <input type="radio" name="payment" value="card" checked>
+                            <label>Credit Card</label>
+                        </div>
+                        <div>
+                            <input type="radio" name="payment" value="cash">
+                            <label>Cash on Delivery</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-order-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Modal -->
+        <div class="modal" id="confirmationModal" style="display: none;">
+            <div class="modal-content confirmation">
+                <div class="confirmation-icon">✓</div>
+                <h2>Order Placed Successfully!</h2>
+                <p id="confirmationMessage"></p>
+                <button class="confirmation-btn" id="continueShoppingBtn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
